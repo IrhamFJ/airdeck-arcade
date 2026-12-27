@@ -1,0 +1,10 @@
+{
+  "name": "AirDeck Arcade",
+  "short_name": "AirDeck",
+  "description": "Play together on one big screen using your phones as controllers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080b17",
+  "theme_color": "#080b17",
+  "icons": [{"src":"/assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

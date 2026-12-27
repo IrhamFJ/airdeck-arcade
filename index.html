@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b17">
+  <meta name="description" content="Main bareng di layar besar. Hubungkan HP sebagai controller dan nikmati mini-game multiplayer." />
+  <title>AirDeck Arcade — Play Together</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div id="homeView" class="view active">
+    <header class="topbar shell">
+      <a class="brand" href="#home" aria-label="AirDeck Arcade home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-word">AIRDECK<span>ARCADE</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#games">Games</a>
+        <a class="nav-link" href="#how">How it works</a>
+      </nav>
+      <div class="top-actions">
+        <button id="joinTopBtn" class="btn btn-ghost">Join a game</button>
+        <button id="hostTopBtn" class="btn btn-primary">Play on this screen <span aria-hidden="true">↗</span></button>
+      </div>
+      <button id="menuBtn" class="menu-btn" aria-label="Open menu"><span></span><span></span></button>
+    </header>
+
+    <main>
+      <section class="hero shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> YOUR SCREEN IS THE CONSOLE</div>
+          <h1>One big screen.<br><em>Everyone plays.</em></h1>
+          <p class="hero-text">Turn your TV or laptop into a multiplayer arcade. Pick a game, connect your phones, and let the living room become the arena.</p>
+          <div class="hero-buttons">
+            <button id="heroPlayBtn" class="btn btn-primary btn-large">Start playing <span aria-hidden="true">→</span></button>
+            <button id="heroJoinBtn" class="btn btn-outline btn-large"><span class="phone-icon">▣</span> Join with phone</button>
+          </div>
+          <div class="hero-proof"><div class="avatar-stack"><span>R</span><span>K</span><span>A</span><span>+</span></div><span>Made for game nights, big and small.</span></div>
+        </div>
+        <div class="hero-stage" aria-label="Ilustrasi layar permainan multiplayer">
+          <div class="stage-orbit orbit-a"></div><div class="stage-orbit orbit-b"></div>
+          <div class="stage-glow"></div>
+          <div class="tv-frame">
+            <div class="tv-top"><span class="tv-brand">AIRDECK <b>LIVE</b></span><span class="tv-status"><i></i> 3 PLAYERS</span></div>
+            <div class="tv-game-art">
+              <div class="art-sun"></div><div class="art-mountain mountain-back"></div><div class="art-mountain mountain-front"></div>
+              <div class="art-road"><span></span><span></span><span></span></div>
+              <div class="art-car car-one"></div><div class="art-car car-two"></div><div class="art-car car-three"></div>
+              <div class="art-label"><small>NOW PLAYING</small><strong>NEON RALLY</strong><span>ROUND 01 · READY</span></div>
+            </div>
+            <div class="tv-bottom"><span>ROOM <b>•• 7K9</b></span><span class="signal-bars"><i></i><i></i><i></i><i></i></span></div>
+          </div>
+          <div class="phone-float phone-left"><div class="phone-speaker"></div><div class="phone-screen"><div class="mini-pad"><b>↑</b><span><b>←</b><b>→</b></span><b>↓</b></div><small>PLAYER 01</small></div></div>
+          <div class="phone-float phone-right"><div class="phone-speaker"></div><div class="phone-screen"><div class="mini-action"><b> A </b><b> B </b><b> X </b><b> Y </b></div><small>PLAYER 02</small></div></div>
+          <div class="float-tag tag-top"><span>✦</span> NO CONTROLLER NEEDED</div>
+          <div class="float-tag tag-bottom"><span class="live-dot"></span> INSTANT MULTIPLAYER</div>
+        </div>
+      </section>
+
+      <section class="metrics shell" aria-label="Platform highlights">
+        <div><strong>4</strong><span>Playable mini-games</span></div><i></i><div><strong>01</strong><span>Phone is your controller</span></div><i></i><div><strong>HD</strong><span>Full-screen canvas</span></div><i></i><div><strong>∞</strong><span>Game night energy</span></div>
+      </section>
+
+      <section id="games" class="games-section shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">THE ARCADE</div><h2>Choose your <em>next obsession.</em></h2><p>Jump into a quick match. More games can be added to this library later.</p></div>
+          <div class="game-controls"><label class="search-box"><span>⌕</span><input id="gameSearch" type="search" placeholder="Find a game..." aria-label="Search games"></label><button id="allGamesBtn" class="text-button">View all <span>→</span></button></div>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter games"><button class="filter-chip active" data-filter="all">All games <span>04</span></button><button class="filter-chip" data-filter="racing">Racing</button><button class="filter-chip" data-filter="action">Action</button><button class="filter-chip" data-filter="party">Party</button></div>
+        <div id="gameGrid" class="game-grid">
+          <article class="game-card game-race" data-game="neon-rally" data-category="racing">
+            <div class="game-art race-art"><div class="art-stars"></div><div class="race-sun"></div><div class="race-city"></div><div class="race-track"></div><div class="race-vehicle vehicle-a"></div><div class="race-vehicle vehicle-b"></div><span class="art-stamp">01</span><span class="art-badge">UP TO 4 PLAYERS</span></div>
+            <div class="game-info"><div><div class="game-meta"><span class="meta-dot purple"></span> RACING <span>·</span> 3–6 MIN</div><h3>Neon Rally</h3><p>Drift, dodge, and own the neon highway.</p></div><button class="play-game-btn" data-play="neon-rally" aria-label="Play Neon Rally">↗</button></div>
+          </article>
+          <article class="game-card game-astro" data-game="cosmic-dodge" data-category="action">
+            <div class="game-art astro-art"><div class="planet planet-large"></div><div class="planet planet-small"></div><div class="astro-stars"></div><div class="astro-ship"></div><div class="asteroid asteroid-a"></div><div class="asteroid asteroid-b"></div><span class="art-stamp">02</span><span class="art-badge">UP TO 4 PLAYERS</span></div>
+            <div class="game-info"><div><div class="game-meta"><span class="meta-dot blue"></span> ACTION <span>·</span> 3–6 MIN</div><h3>Cosmic Dodge</h3><p>Survive the asteroid field. Team up or top the score.</p></div><button class="play-game-btn" data-play="cosmic-dodge" aria-label="Play Cosmic Dodge">↗</button></div>
+          </article>
+          <article class="game-card game-pong" data-game="paddle-arena" data-category="party">
+            <div class="game-art pong-art"><div class="pong-grid"></div><div class="pong-line"></div><div class="pong-paddle paddle-left"></div><div class="pong-paddle paddle-right"></div><div class="pong-ball"></div><span class="art-stamp">03</span><span class="art-badge">2 PLAYERS</span></div>
+            <div class="game-info"><div><div class="game-meta"><span class="meta-dot mint"></span> PARTY <span>·</span> 2–4 MIN</div><h3>Paddle Arena</h3><p>A clean, chaotic duel. First to seven wins.</p></div><button class="play-game-btn" data-play="paddle-arena" aria-label="Play Paddle Arena">↗</button></div>
+          </article>
+          <article class="game-card game-quiz" data-game="quiz-clash" data-category="party">
+            <div class="game-art quiz-art"><div class="quiz-orb orb-one">?</div><div class="quiz-orb orb-two">A</div><div class="quiz-orb orb-three">B</div><div class="quiz-orb orb-four">C</div><div class="quiz-ring"></div><span class="art-stamp">04</span><span class="art-badge">UP TO 8 PLAYERS</span></div>
+            <div class="game-info"><div><div class="game-meta"><span class="meta-dot orange"></span> PARTY <span>·</span> 3–5 MIN</div><h3>Quiz Clash</h3><p>Fast questions. Faster fingers. Who knows the most?</p></div><button class="play-game-btn" data-play="quiz-clash" aria-label="Play Quiz Clash">↗</button></div>
+          </article>
+        </div>
+        <div id="emptyGames" class="empty-state hidden">No games found. Try a different search.</div>
+      </section>
+
+      <section id="how" class="how-section shell">
+        <div class="how-intro"><div class="eyebrow">RIDICULOUSLY SIMPLE</div><h2>Three steps.<br><em>Zero setup drama.</em></h2><p>No console controller to find. No app to install. Just the screen you already own and the phones in your pockets.</p><button id="howPlayBtn" class="btn btn-primary">Start a room <span>→</span></button></div>
+        <div class="steps-grid"><article class="step-card"><div class="step-number">01</div><div class="step-visual step-screen"><div class="step-tv"><span></span><span></span><span></span><b>PLAY</b></div></div><h3>Open on a big screen</h3><p>Use a TV browser, laptop, or desktop. Choose a game to host.</p></article><article class="step-card"><div class="step-number">02</div><div class="step-visual step-code"><div class="code-box"><small>ROOM CODE</small><b>8K4Q2</b><span>▦ ▦ ▦</span></div></div><h3>Connect your phones</h3><p>Scan the QR code or enter the room code. No app install needed.</p></article><article class="step-card"><div class="step-number">03</div><div class="step-visual step-play"><div class="step-buttons"><b>←</b><b>↑</b><b>→</b><i>A</i></div></div><h3>Play together</h3><p>Your phone becomes a personal controller. Everyone gets a turn.</p></article></div>
+      </section>
+    </main>
+    <footer class="footer shell"><a class="brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span class="brand-word">AIRDECK<span>ARCADE</span></span></a><p>Independent multiplayer arcade prototype · Built for game nights.</p><span>© 2026 AIRDECK ARCADE</span></footer>
+  </div>
+
+  <section id="hostView" class="view host-view" aria-label="TV host screen">
+    <header class="mode-bar"><button id="hostBackBtn" class="icon-btn" aria-label="Back to home">←</button><div class="mode-brand"><span class="brand-mark small"><span></span><span></span><span></span><span></span></span><b>AIRDECK <span>ARCADE</span></b><i>HOST SCREEN</i></div><div class="host-connection"><span class="live-dot"></span><span id="hostConnectionText">SETTING UP ROOM</span></div></header>
+    <div id="lobbyPanel" class="lobby-layout">
+      <div class="lobby-main"><div class="eyebrow">YOUR ARCADE IS READY</div><h1>Bring everyone<br><em>into the game.</em></h1><p class="lobby-description">Scan the QR code or enter this room code on your phone. Keep this screen open.</p>
+        <div class="room-code-panel"><div><small>YOUR ROOM CODE</small><strong id="roomCodeDisplay">------</strong></div><button id="copyCodeBtn" class="copy-btn">Copy code</button></div>
+        <div class="lobby-players"><div class="player-heading"><b>PLAYERS JOINED</b><span id="playerCount">0 / 8</span></div><div id="playerList" class="player-list"><div class="waiting-player"><span class="player-placeholder">+</span><span>Waiting for players...</span></div></div></div>
+        <div class="lobby-actions"><button id="launchGameBtn" class="btn btn-primary btn-large" disabled>Start game <span>→</span></button><button id="changeGameBtn" class="btn btn-ghost">Change game</button></div>
+        <p id="lobbyNotice" class="notice-line">Waiting for the first player to connect.</p>
+      </div>
+      <aside class="lobby-side"><div class="join-card"><div class="qr-wrap"><div id="qrCode" class="qr-code"><span>QR</span></div></div><h3>Scan to join</h3><p>Point your phone camera at the code. The controller opens in your browser.</p><div class="join-url" id="joinUrlText">Loading room link…</div><div class="side-divider"><span>OR ENTER CODE</span></div><div class="code-mini" id="miniRoomCode">------</div></div><div class="selected-game-card"><div class="selected-game-thumb" id="selectedGameThumb">✦</div><div><small>SELECTED GAME</small><b id="selectedGameName">Neon Rally</b><span id="selectedGamePlayers">Up to 4 players</span></div><button id="hostChangeGameIcon" class="icon-btn" aria-label="Change game">↗</button></div></aside>
+    </div>
+    <div id="hostGamePanel" class="host-game-panel hidden"><div class="game-panel-top"><div><span class="live-dot"></span><b id="liveGameName">NEON RALLY</b><small>LIVE MATCH</small></div><div class="game-panel-actions"><span id="livePlayerCount">0 PLAYERS</span><button id="endGameBtn" class="btn btn-ghost">End game</button></div></div><div class="game-canvas-wrap"><canvas id="gameCanvas" width="1600" height="900" aria-label="Game canvas"></canvas><div id="gameOverlay" class="game-overlay hidden"></div></div><div class="host-game-footer"><span>CONTROL WITH YOUR PHONE</span><span>ESC · PAUSE / RESUME</span></div></div>
+    <div id="gamePickerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pickerTitle"><div class="modal-backdrop" data-close-picker></div><div class="modal-card picker-card"><button class="modal-close" data-close-picker aria-label="Close">×</button><div class="eyebrow">PICK YOUR GAME</div><h2 id="pickerTitle">What are we playing?</h2><div id="pickerGrid" class="picker-grid"></div></div></div>
+  </section>
+
+  <section id="controllerView" class="view controller-view" aria-label="Phone controller">
+    <div id="controllerJoinPanel" class="controller-join-panel"><div class="controller-brand"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>AIRDECK ARCADE</span></div><div class="controller-card"><div class="controller-icon">⌁</div><div class="eyebrow">PHONE CONTROLLER</div><h1>Join the<br><em>game night.</em></h1><p>Enter the room code shown on the big screen. Your phone becomes your controller.</p><form id="joinForm"><label for="controllerName">Your nickname</label><input id="controllerName" maxlength="14" autocomplete="nickname" placeholder="Player 1" required><label for="controllerCode">Room code</label><input id="controllerCode" class="room-input" maxlength="6" autocomplete="one-time-code" placeholder="E.G. 8K4Q2" required><button class="btn btn-primary btn-large full-width" type="submit">Connect controller <span>→</span></button></form><div id="joinError" class="join-error" role="status"></div></div><div class="controller-footnote">NO DOWNLOAD REQUIRED · WORKS IN YOUR BROWSER</div></div>
+    <div id="controllerPadPanel" class="controller-pad-panel hidden"><header class="controller-pad-header"><div class="controller-brand"><span class="brand-mark small"><span></span><span></span><span></span><span></span></span><span>AIRDECK</span></div><div class="controller-player"><i class="live-dot"></i><span id="controllerPlayerName">PLAYER 01</span></div><button id="controllerLeaveBtn" class="icon-btn" aria-label="Leave room">↗</button></header><div class="controller-game-info"><small id="controllerGameStatus">CONNECTED TO ROOM</small><h1 id="controllerGameName">Waiting for host…</h1><p id="controllerInstruction">Stay on this page. Controls will appear when the game starts.</p></div><div id="controllerControls" class="controller-controls idle-controls"><div class="controller-idle-orbit"></div><div class="idle-phone">▣</div><b>You're connected.</b><span>Waiting for the host to start.</span></div><div class="controller-footer"><span id="controllerRoomLabel">ROOM ------</span><span>KEEP THIS SCREEN OPEN</span></div></div>
+  </section>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
