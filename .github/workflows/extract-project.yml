@@ -1,0 +1,37 @@
+
+name: Extract project files
+
+on:
+  push:
+    paths:
+      - ".github/workflows/extract-project.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: |
+          test -f airdeck-arcade.zip
+          mkdir -p /tmp/airdeck-source
+          unzip -q -o airdeck-arcade.zip -d /tmp/airdeck-source
+          test -f /tmp/airdeck-source/airdeck-arcade/index.html
+          cp -a /tmp/airdeck-source/airdeck-arcade/. .
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Add extracted AirDeck Arcade project files"
+            git push
+          else
+            echo "No changes to commit."
+          fi
